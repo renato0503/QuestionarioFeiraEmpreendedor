@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questionário Estratégico – UNIFACC VG</title>
+  <style>
+    :root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--muted:#9aa0a6;--line:#262a33;--ok:#23c55e;--warn:#f59e0b;--bad:#ef4444;--accent:#3b82f6}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial}
+    .wrap{max-width:760px;margin:0 auto;padding:16px}
+    header{position:sticky;top:0;background:linear-gradient(180deg,var(--bg),rgba(15,17,21,.6));backdrop-filter:saturate(1.2) blur(6px);z-index:5}
+    .title{font-size:20px;margin:10px 0}
+    .sub{color:var(--muted);font-size:13px;margin:4px 0 14px}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+    .section{font-size:16px;margin:0 0 8px}
+    .row{display:grid;grid-template-columns:1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+    .row:first-of-type{border-top:none}
+    .q{font-size:15px;line-height:1.4}
+
+    .scale{display:flex;gap:8px}
+    .btn{
+      flex:1;display:flex;align-items:center;justify-content:center;height:40px;border:1px solid var(--line);border-radius:10px;cursor:pointer;user-select:none;transition:transform .02s ease, border .2s ease, background .2s ease
+    }
+    .btn[data-v="1"]{background:#14161b}
+    .btn[data-v="2"]{background:#14171d}
+    .btn[data-v="3"]{background:#151a20}
+    .btn[data-v="4"]{background:#17202a}
+    .btn[data-v="5"]{background:#172433}
+    .btn.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.15) inset}
+    .btn:active{transform:scale(.98)}
+    .btn span{font-size:13px;color:var(--muted)}
+
+    /* Estilos para os novos campos */
+    label { display: block; margin-bottom: 8px; font-size: 15px; color: var(--muted); }
+    input[type="text"], textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+    }
+    textarea { min-height: 120px; }
+    input[type="text"]:focus, textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(59,130,246,.15);
+    }
+
+    .actions{position:sticky;bottom:0;background:linear-gradient(0deg,var(--bg),rgba(15,17,21,.6));backdrop-filter:saturate(1.2) blur(6px);padding:12px 0;margin-top:8px}
+    .bar{display:flex;gap:10px}
+    button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;border-radius:12px;cursor:pointer}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+    .result{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;border:1px solid var(--line)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:560px){.row2{grid-template-columns:1fr}}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:4px 4px 0 0;color:var(--muted);font-size:12px}
+    .hr{height:1px;background:var(--line);margin:10px 0}
+    .mono{font-variant-numeric:tabular-nums}
+
+    .hint{color:var(--muted);font-size:12px;margin-top:6px}
+    a.link{color:#93c5fd;text-decoration:none}
+
+    @media print{
+      html,body{background:#fff;color:#000}
+      .card{background:#fff;border-color:#ddd}
+      header,.actions{position:static;background:#fff}
+      .btn{border-color:#bbb}
+      .result .badge,.tag{border-color:#000;color:#000}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">Questionário estratégico da Feira do Empreendedor UNIFACC VG</div>
+      <div class="sub">O aluno pergunta ao empreendedor e registra a resposta em escala de 1 a 5. 1 não está presente 2 atende pouco 3 atende parcialmente 4 atende bem 5 atende totalmente.</div>
+    </header>
+
+    <form id="form">
+      <div class="card">
+        <label for="nome_negocio">Nome do Negócio</label>
+        <input type="text" id="nome_negocio" name="nome_negocio" placeholder="Digite o nome do negócio avaliado">
+      </div>
+
+      <div class="card">
+        <div class="section">Caracterização do produto ou serviço</div>
+        <div class="row" data-name="carac1">
+          <div class="q">O negócio tem público-alvo definido</div>
+          <div class="scale"></div>
+        </div>
+        <div class="row" data-name="carac2">
+          <div class="q">A proposta de valor está clara para o cliente</div>
+          <div class="scale"></div>
+        </div>
+        <div class="row" data-name="carac3">
+          <div class="q">O preço está alinhado ao posicionamento</div>
+          <div class="scale"></div>
+        </div>
+        <div class="row" data-name="carac4">
+          <div class="q">Há diferenciação percebida frente aos concorrentes</div>
+          <div class="scale"></div>
+        </div>
+        <div class="row" data-name="carac5">
+          <div class="q">Canais de venda e atendimento estão definidos</div>
+          <div class="scale"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section">SWOT</div>
+        <div class="row" data-name="swot1"><div class="q">Os pontos fortes sustentam a proposta de valor</div><div class="scale"></div></div>
+        <div class="row" data-name="swot2"><div class="q">As fraquezas estão mapeadas com ações de correção</div><div class="scale"></div></div>
+        <div class="row" data-name="swot3"><div class="q">As oportunidades do mercado orientam prioridades</div><div class="scale"></div></div>
+        <div class="row" data-name="swot4"><div class="q">As ameaças são monitoradas com indicadores simples</div><div class="scale"></div></div>
+        <div class="row" data-name="swot5"><div class="q">A estratégia cruza forças oportunidades fraquezas e ameaças</div><div class="scale"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="section">Forças de Porter</div>
+        <div class="row" data-name="porter1"><div class="q">A rivalidade atual permite competir com clareza de posição</div><div class="scale"></div></div>
+        <div class="row" data-name="porter2"><div class="q">Há barreiras mínimas contra novos entrantes</div><div class="scale"></div></div>
+        <div class="row" data-name="porter3"><div class="q">Existe alternativa de fornecedores para itens críticos</div><div class="scale"></div></div>
+        <div class="row" data-name="porter4"><div class="q">O poder dos clientes é tratado em preço e serviço</div><div class="scale"></div></div>
+        <div class="row" data-name="porter5"><div class="q">Os substitutos estão mapeados com resposta definida</div><div class="scale"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="section">PESTEL</div>
+        <div class="row" data-name="pestel1"><div class="q">Regras e licenças do setor estão em dia</div><div class="scale"></div></div>
+        <div class="row" data-name="pestel2"><div class="q">Condições econômicas guiam preço e estoque</div><div class="scale"></div></div>
+        <div class="row" data-name="pestel3"><div class="q">Há ajuste do produto aos hábitos locais</div><div class="scale"></div></div>
+        <div class="row" data-name="pestel4"><div class="q">Tecnologia apoia operação e vendas</div><div class="scale"></div></div>
+        <div class="row" data-name="pestel5"><div class="q">Práticas ambientais e de conformidade estão ativas</div><div class="scale"></div></div>
+      </div>
+      
+      <div class="card">
+          <label for="parecer_aluno">Parecer do Aluno</label>
+          <textarea id="parecer_aluno" name="parecer_aluno" placeholder="Escreva aqui suas observações, pontos fortes e recomendações para o empreendedor..."></textarea>
+      </div>
+
+      <div class="actions">
+        <div class="bar">
+          <button type="button" class="primary" id="btnCalc">Calcular índice</button>
+          <button type="button" id="btnReport">Gerar relatório</button>
+          <button type="button" id="btnPrint">Imprimir</button>
+        </div>
+        <div class="hint">Preencha todos os itens de 1 a 5</div>
+      </div>
+
+      <div class="result" id="resultado">
+        <div class="section">Resultado</div>
+        <div class="row2">
+          <div>Índice geral <span id="score" class="badge mono">0</span></div>
+          <div>Nível <span id="nivel" class="badge mono">—</span></div>
+        </div>
+        <div class="hr"></div>
+        <div class="row2">
+          <div>Caracterização <span id="sCarac" class="tag mono"></span></div>
+          <div>SWOT <span id="sSwot" class="tag mono"></span></div>
+          <div>Porter <span id="sPorter" class="tag mono"></span></div>
+          <div>PESTEL <span id="sPestel" class="tag mono"></span></div>
+        </div>
+      </div>
+
+      <div class="result" id="relatorio">
+        <div class="section">Relatório para o empreendedor</div>
+        <div id="textoRelatorio"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const grupos = {
+      carac:["carac1","carac2","carac3","carac4","carac5"],
+      swot:["swot1","swot2","swot3","swot4","swot5"],
+      porter:["porter1","porter2","porter3","porter4","porter5"],
+      pestel:["pestel1","pestel2","pestel3","pestel4","pestel5"],
+    };
+
+    document.querySelectorAll('.row').forEach(row=>{
+      const scale = row.querySelector('.scale');
+      for(let v=1; v<=5; v++){
+        const b = document.createElement('div');
+        b.className = 'btn';
+        b.dataset.v = v;
+        b.innerHTML = `<span>${v}</span>`;
+        b.addEventListener('click',()=>{
+          row.querySelectorAll('.btn').forEach(x=>x.classList.remove('active'));
+          b.classList.add('active');
+          row.dataset.value = String(v);
+        });
+        scale.appendChild(b);
+      }
+    });
+
+    function media(keys){
+      let s=0, n=0;
+      for(const k of keys){
+        const el = document.querySelector(`.row[data-name="${k}"]`);
+        const v = Number(el?.dataset.value||0);
+        if(!v) return null;
+        s+=v; n++;
+      }
+      return s/n;
+    }
+
+    function toPct(mean){ return Math.round((mean/5)*100); }
+
+    function nivel(pct){
+      if(pct<40) return 'inicial';
+      if(pct<60) return 'em desenvolvimento';
+      if(pct<80) return 'consistente';
+      return 'maduro';
+    }
+
+    function calc(){
+      const mCarac = media(grupos.carac);
+      const mSwot = media(grupos.swot);
+      const mPorter = media(grupos.porter);
+      const mPestel = media(grupos.pestel);
+      if([mCarac,mSwot,mPorter,mPestel].some(x=>x===null)){
+        alert('Complete todos os itens');
+        return null;
+      }
+      const mGeral = (mCarac+mSwot+mPorter+mPestel)/4;
+      const pct = toPct(mGeral);
+      return {mCarac,mSwot,mPorter,mPestel,pct,level:nivel(pct)};
+    }
+
+    function pintarBadge(el, pct){
+      let color = 'var(--ok)';
+      if(pct<40) color = 'var(--bad)';
+      else if(pct<60) color = 'var(--warn)';
+      el.style.borderColor = color; el.style.color = color;
+    }
+
+    function showResult(r){
+      const res = document.getElementById('resultado');
+      res.style.display='block';
+      const score = document.getElementById('score');
+      score.textContent = r.pct;
+      pintarBadge(score, r.pct);
+      const nivelEl = document.getElementById('nivel');
+      nivelEl.textContent = r.level; pintarBadge(nivelEl, r.pct);
+      const p1 = toPct(r.mCarac), p2 = toPct(r.mSwot), p3 = toPct(r.mPorter), p4 = toPct(r.mPestel);
+      const setTag=(id,v)=>{ const el=document.getElementById(id); el.textContent=v; pintarBadge(el, v); };
+      setTag('sCarac', p1); setTag('sSwot', p2); setTag('sPorter', p3); setTag('sPestel', p4);
+    }
+
+    const dicas = {
+      carac1:'Defina persona em uma frase e valide com três clientes',
+      carac2:'Escreva a promessa do produto em uma linha visível no ponto de venda',
+      carac3:'Ajuste política de preços com base em margem e valor percebido',
+      carac4:'Liste três diferenciais e inclua prova simples',
+      carac5:'Formalize canais e tempos de resposta',
+      swot1:'Conecte pontos fortes aos benefícios mais citados pelos clientes',
+      swot2:'Escolha duas fraquezas e nomeie responsáveis e prazo',
+      swot3:'Transforme a melhor oportunidade em teste rápido de mercado',
+      swot4:'Crie um alerta mensal para fatores externos críticos',
+      swot5:'Monte um quadro FOFA com quatro ações cruzadas',
+      porter1:'Escolha nicho e mensagem única para reduzir disputa direta',
+      porter2:'Eleve barreiras com fidelização simples e acordos locais',
+      porter3:'Tenha segunda opção de fornecedor para itens chave',
+      porter4:'Defina política de preços e serviço por volume e recorrência',
+      porter5:'Ofereça pacote que neutralize substitutos mais comuns',
+      pestel1:'Reveja licenças e obrigações antes de expandir',
+      pestel2:'Projete demanda com cenário base e conservador',
+      pestel3:'Adapte oferta a hábitos de compra da região',
+      pestel4:'Automatize registro de pedidos e estoque',
+      pestel5:'Implemente descarte e uso eficiente de recursos',
+    };
+
+    function gerarRelatorio(r){
+      const rel = document.getElementById('relatorio');
+      const out = document.getElementById('textoRelatorio');
+      rel.style.display='block';
+
+      const pares = [
+        {k:'Caracterização', v: toPct(r.mCarac), keys: grupos.carac},
+        {k:'SWOT', v: toPct(r.mSwot), keys: grupos.swot},
+        {k:'Porter', v: toPct(r.mPorter), keys: grupos.porter},
+        {k:'PESTEL', v: toPct(r.mPestel), keys: grupos.pestel},
+      ].sort((a,b)=>a.v-b.v);
+
+      const itens = [];
+      for(const g of [grupos.carac,grupos.swot,grupos.porter,grupos.pestel]){
+        for(const name of g){
+          const row = document.querySelector(`.row[data-name="${name}"]`);
+          const v = Number(row.dataset.value);
+          itens.push({name, v});
+        }
+      }
+      itens.sort((a,b)=>a.v-b.v);
+      const fracos = itens.slice(0,4).map(x=>`• ${dicas[x.name]}`);
+
+      const texto = `O índice geral ficou em ${r.pct} e o nível atual é ${r.level}. O foco imediato recai sobre ${pares[0].k}. Siga estes passos práticos nas próximas duas semanas. ${fracos.join(' ')}`;
+      out.textContent = texto;
+    }
+
+    document.getElementById('btnCalc').addEventListener('click',()=>{ const r = calc(); if(r){ showResult(r);} });
+    document.getElementById('btnReport').addEventListener('click',()=>{ const r = calc(); if(r){ showResult(r); gerarRelatorio(r);} });
+    document.getElementById('btnPrint').addEventListener('click',()=>window.print());
+  </script>
+</body>
+</html>
